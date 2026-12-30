@@ -8,6 +8,14 @@ import Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
 import Schedule from '@/components/schedule/schedule';
 import PromoBadge from '@/components/ui/promo-badge';
+import { CLUB_JSON_LD, pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  path: '/',
+  title: 'Thaiboxning, BJJ och MMA i Stockholm',
+  description:
+    'Kampsportstadion på Stockholm Stadion. Thaiboxning, BJJ, MMA, kampsportsfys och barnträning för alla nivåer. En ideell idrottsförening i Djurgårdens IF.',
+});
 
 const CLASS_FAMILIES = [
   {
@@ -51,6 +59,10 @@ const CLASS_FAMILIES = [
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(CLUB_JSON_LD) }}
+      />
       <Navbar />
 
       {/* ─────────────────────────────────  Promo badge (frontpage only) */}

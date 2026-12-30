@@ -4,12 +4,14 @@ import Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
 import PageHeader from '@/components/ui/page-header';
 import Eyebrow from '@/components/ui/eyebrow';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Företag — Kampsportstadion',
+export const metadata = pageMetadata({
+  path: '/foretag',
+  title: 'Företagsträning i Stockholm',
   description:
     'Företagsträning, after work och teamträning på Kampsportstadion, Stockholm Stadion.',
-};
+});
 
 const COMPANIES = [
   'Schibsted',

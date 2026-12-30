@@ -4,12 +4,14 @@ import Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
 import PageHeader from '@/components/ui/page-header';
 import { TRAINERS, Trainer } from '@/data/trainers';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Personlig träning — Kampsportstadion',
+export const metadata = pageMetadata({
+  path: '/pt',
+  title: 'Personlig tränare i Stockholm',
   description:
     'PT på Kampsportstadion. Erfarna tränare inom styrka, kondition, boxning, thaiboxning, MMA och BJJ.',
-};
+});
 
 export default function PTPage() {
   return (

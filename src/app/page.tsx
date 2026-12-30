@@ -113,14 +113,19 @@ export default function Home() {
 
             {/* Image panel */}
             <div className="w-900:col-span-6 relative bg-ink-deep min-h-[60vh] w-900:min-h-0 overflow-hidden border-t border-graphite-300 w-900:border-t-0 w-900:border-l">
-              <img
-                src="/thai-bg.jpg"
-                srcSet="/thai-bg-800.webp 800w, /thai-bg-1200.webp 1200w, /thai-bg-1600.webp 1600w"
-                sizes="(min-width: 900px) 50vw, 100vw"
-                fetchPriority="high"
-                alt="Thaiboxningsträning på Kampsportstadion"
-                className="absolute inset-0 w-full h-full object-cover grayscale contrast-[1.1]"
-              />
+              <picture className="contents">
+                <source
+                  type="image/webp"
+                  srcSet="/thai-bg-800.webp 800w, /thai-bg-1200.webp 1200w, /thai-bg-1600.webp 1600w"
+                  sizes="(min-width: 900px) 50vw, 100vw"
+                />
+                <img
+                  src="/thai-bg.jpg"
+                  fetchPriority="high"
+                  alt="Thaiboxningsträning på Kampsportstadion"
+                  className="absolute inset-0 w-full h-full object-cover grayscale contrast-[1.1]"
+                />
+              </picture>
 
               {/* Bottom scrim keeps the caption legible over the photo */}
               <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink-deep/70 to-transparent" aria-hidden="true" />
@@ -242,13 +247,15 @@ export default function Home() {
             <div className="grid grid-cols-2 w-900:grid-cols-4 gap-px bg-graphite-500">
               {[1, 2, 3, 4].map((n) => (
                 <figure key={n} className="relative aspect-[4/5] overflow-hidden bg-ink-deep">
-                  <img
-                    src={`/grid_image${n}.jpg`}
-                    srcSet={`/grid_image${n}.webp 500w`}
-                    loading="lazy"
-                    alt=""
-                    className="w-full h-full object-cover grayscale contrast-[1.1] transition-transform duration-700 ease-out-quint hover:scale-[1.04]"
-                  />
+                  <picture className="contents">
+                    <source type="image/webp" srcSet={`/grid_image${n}.webp`} />
+                    <img
+                      src={`/grid_image${n}.jpg`}
+                      loading="lazy"
+                      alt=""
+                      className="w-full h-full object-cover grayscale contrast-[1.1] transition-transform duration-700 ease-out-quint hover:scale-[1.04]"
+                    />
+                  </picture>
                 </figure>
               ))}
             </div>

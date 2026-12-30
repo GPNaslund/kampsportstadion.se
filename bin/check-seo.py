@@ -71,8 +71,8 @@ def check_links(page: str, soup: BeautifulSoup) -> None:
                     fail(page, f"broken mail link {target!r}")
             elif target.startswith("/") and not exists(urlsplit(target).path):
                 fail(page, f"link to missing {target}")
-    for img in soup.find_all("img", srcset=True):
-        for part in img["srcset"].split(","):
+    for image in soup.find_all(["img", "source"], srcset=True):
+        for part in image["srcset"].split(","):
             if not exists(part.split()[0]):
                 fail(page, f"image missing {part.split()[0]}")
 
@@ -113,8 +113,16 @@ for page, soup in pages.items():
     check_links(page, soup)
 
 club = [json.loads(s.string) for s in pages["/"].find_all("script", type="application/ld+json")]
+# A new fact needs a source before it is added here. Opening hours and founding
+# year stay out while the site contradicts itself about them.
+FACTS = {
+    "@context", "@type", "name", "url", "image", "email", "telephone", "address",
+    "hasMap", "sameAs", "parentOrganization",
+}
 if [c.get("@type") for c in club] != ["SportsClub"]:
     fail("/", "no SportsClub structured data")
+elif set(club[0]) != FACTS or not all(club[0].values()):
+    fail("/", f"structured data has the wrong facts: {sorted(set(club[0]) ^ FACTS)}")
 
 not_found = BeautifulSoup((OUT / "404.html").read_text(), "html.parser")
 if "Sidan finns inte" not in not_found.text or not not_found.find("a", href="/schema"):

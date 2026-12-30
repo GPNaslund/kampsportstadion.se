@@ -48,7 +48,6 @@ export const CLUB_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'SportsClub',
   name: 'Kampsportstadion',
-  legalName: 'Djurgårdens IF Kampsportsförening',
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/og.jpg`,
   email: 'info@kampsportstadion.se',

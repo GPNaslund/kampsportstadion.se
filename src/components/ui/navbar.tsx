@@ -204,24 +204,27 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
                   className="h-11 w-auto object-contain"
                 />
               </HomeLink>
-              <button
-                ref={closeRef}
-                onClick={() => setOpen(false)}
-                className="h-10 px-4 inline-flex items-center gap-2 rounded-full border border-graphite-300 text-ink hover:border-accent hover:text-accent transition-colors"
-                aria-label={t.close}
-              >
-                <Hamburger open={true} />
-                <span className="text-sm">{t.shut}</span>
-              </button>
+              <div className="flex items-center gap-5">
+                {language}
+                <button
+                  ref={closeRef}
+                  onClick={() => setOpen(false)}
+                  className="h-10 px-4 inline-flex items-center gap-2 rounded-full border border-graphite-300 text-ink hover:border-accent hover:text-accent transition-colors"
+                  aria-label={t.close}
+                >
+                  <Hamburger open={true} />
+                  <span className="text-sm">{t.shut}</span>
+                </button>
+              </div>
             </div>
 
-            <div className="mt-10 grid w-900:grid-cols-12 gap-10 w-900:gap-16">
-              <div className="w-900:col-span-8">
+            <div className={`mt-10 grid gap-10 w-900:gap-[clamp(2rem,5vw,4rem)] ${en ? 'w-900:grid-cols-[minmax(0,1fr)_auto]' : 'w-900:grid-cols-[minmax(0,1fr)_auto_auto]'}`}>
+              <div>
                 <p className="eyebrow mb-6">Navigation</p>
-                <ul className="grid w-450:grid-cols-2 gap-y-4 gap-x-10">
+                <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,270px),1fr))] gap-y-4 gap-x-10">
                   {all.map((l, i) => {
                     const active = bare(pathname) === bare(l.href);
-              const NavLink = linkFor(l.href);
+                    const NavLink = linkFor(l.href);
                     return (
                       <li key={l.href}>
                         <NavLink
@@ -243,24 +246,24 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
                     );
                   })}
                 </ul>
-                {!en && (
-                  <>
-                    <p className="eyebrow mt-10 mb-4">Träning</p>
-                    <ul className="flex flex-wrap gap-x-6 gap-y-3 text-[16px]">
-                      {NAV_TRAINING.map((l) => (
-                        <li key={l.href}>
-                          <Link href={l.href} className={pathname === l.href ? 'text-accent' : 'text-ink hover:text-accent'}>
-                            {l.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
               </div>
 
-              <aside className="w-900:col-span-4 flex flex-col gap-6">
-                <div>{language}</div>
+              {!en && (
+                <div>
+                  <p className="eyebrow mb-6">Träning</p>
+                  <ul className="grid grid-cols-2 w-900:grid-cols-1 gap-x-10 gap-y-3 w-900:pt-2 text-[16px]">
+                    {NAV_TRAINING.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className={pathname === l.href ? 'text-accent' : 'text-ink hover:text-accent'}>
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <aside className="flex flex-col gap-6">
                 <div>
                   <p className="eyebrow mb-3">{t.join}</p>
                   <a

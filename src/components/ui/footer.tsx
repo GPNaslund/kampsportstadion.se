@@ -27,9 +27,9 @@ export default function Footer({ locale = 'sv' }: { locale?: Locale }) {
   return (
     <footer className="bg-ink-deep text-paper">
       <Container variant="wide" as="div" className="py-16 w-900:py-24">
-        <div className="grid w-900:grid-cols-12 gap-12">
+        <div className={`grid grid-cols-2 gap-x-8 gap-y-12 w-900:gap-x-[clamp(2rem,5vw,5rem)] w-900:grid-cols-3 ${en ? '[@media(min-width:1100px)]:grid-cols-[minmax(0,1fr)_auto_auto]' : '[@media(min-width:1100px)]:grid-cols-[minmax(0,1fr)_auto_auto_auto]'}`}>
           {/* Brand */}
-          <div className="w-900:col-span-5">
+          <div className="col-span-2 w-900:col-span-3 [@media(min-width:1100px)]:col-span-1">
             <HomeLink href={en ? '/en/' : '/'} className="inline-flex items-center gap-4 text-paper">
               <img src="/dif.png" alt="" width={72} height={72} className="w-16 h-16 w-900:w-[72px] w-900:h-[72px] object-contain" />
               <img
@@ -59,8 +59,8 @@ export default function Footer({ locale = 'sv' }: { locale?: Locale }) {
           </div>
 
           {/* Sitemap */}
-          <div className="w-900:col-span-3">
-            <p className="eyebrow text-paper/85 mb-4">{en ? 'Pages' : 'Sidor'}</p>
+          <div>
+            <p className="eyebrow !text-graphite-300 mb-4">{en ? 'Pages' : 'Sidor'}</p>
             <ul className="space-y-2 text-[15px]">
               {(en ? NAV_EN : NAV).map((l) => (
                 <li key={l.href}>
@@ -69,32 +69,27 @@ export default function Footer({ locale = 'sv' }: { locale?: Locale }) {
                   </Link>
                 </li>
               ))}
-              <li>
-                {/* A plain link: the languages have separate html elements */}
-                <a href={en ? '/' : '/en/'} hrefLang={en ? 'sv' : 'en'} lang={en ? 'sv' : 'en'} className="text-paper hover:text-accent transition-colors">
-                  {en ? 'Svenska' : 'English'}
-                </a>
-              </li>
             </ul>
-            {!en && (
-              <>
-                <p className="eyebrow text-paper/85 mt-8 mb-4">Träning</p>
-                <ul className="space-y-2 text-[15px]">
-                  {NAV_TRAINING.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} className="text-paper hover:text-accent transition-colors">
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
           </div>
 
+          {!en && (
+            <div>
+              <p className="eyebrow !text-graphite-300 mb-4">Träning</p>
+              <ul className="space-y-2 text-[15px]">
+                {NAV_TRAINING.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="text-paper hover:text-accent transition-colors">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Contact */}
-          <div className="w-900:col-span-4">
-            <p className="eyebrow text-paper/85 mb-4">{en ? 'Contact' : 'Kontakt'}</p>
+          <div className="col-span-2 w-900:col-span-1">
+            <p className="eyebrow !text-graphite-300 mb-4">{en ? 'Contact' : 'Kontakt'}</p>
             <ul className="space-y-2 text-[15px]">
               <li><a className="text-paper hover:text-accent" href="mailto:info@kampsportstadion.se">info@kampsportstadion.se</a></li>
               <li><a className="text-paper hover:text-accent" href="tel:0766082803">076-608 28 03</a></li>
@@ -104,7 +99,7 @@ export default function Footer({ locale = 'sv' }: { locale?: Locale }) {
             {/* Not in English until the club has confirmed the hours */}
             {!en && (
               <>
-                <p className="eyebrow text-paper/85 mt-8 mb-4">Öppettider</p>
+                <p className="eyebrow !text-graphite-300 mt-8 mb-4">Öppettider</p>
                 <ul className="space-y-1 text-[14px] text-paper/85 tabular">
                   <li className="flex gap-3"><span className="w-28">Mån–Tor</span><span>16.30 – 19.30</span></li>
                   <li className="flex gap-3"><span className="w-28">Lördag</span><span>09.30 – 13.30</span></li>
@@ -118,7 +113,13 @@ export default function Footer({ locale = 'sv' }: { locale?: Locale }) {
 
         <div className="mt-16 pt-6 border-t border-paper/30 flex flex-col w-625:flex-row gap-3 w-625:justify-between text-[12px] text-paper/75 tabular">
           <p>© {year} Djurgårdens IF Kampsport · {en ? 'Sports club · Stockholm Stadion since 1912' : 'Idrottsförening · Stockholm Stadion sedan 1912'}</p>
-          <p>{en ? 'Reg. no.' : 'Org.nr'} · 802468-1754</p>
+          <div className="flex gap-6">
+            <p>{en ? 'Reg. no.' : 'Org.nr'} · 802468-1754</p>
+            {/* A plain link: the languages have separate html elements */}
+            <a href={en ? '/' : '/en/'} hrefLang={en ? 'sv' : 'en'} lang={en ? 'sv' : 'en'} className="text-paper underline underline-offset-4 decoration-paper/50 hover:text-accent transition-colors">
+              {en ? 'Svenska' : 'English'}
+            </a>
+          </div>
         </div>
       </Container>
     </footer>

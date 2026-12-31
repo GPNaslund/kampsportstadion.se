@@ -4,12 +4,14 @@ import Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
 import PageHeader from '@/components/ui/page-header';
 import classes, { WorkoutClass } from '@/data/classes';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Klasser — Kampsportstadion',
+export const metadata = pageMetadata({
+  path: '/klasser',
+  title: 'Kampsport för barn och vuxna, Stockholm',
   description:
     'Alla klasser på Kampsportstadion. Thaiboxning, BJJ, MMA, fys, barngrupper och mer.',
-};
+});
 
 export default function ClassesPage() {
   const total = classes.length;

@@ -1,6 +1,7 @@
 import './globals.css'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import { SITE_URL } from '@/lib/seo'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -10,9 +11,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Kampsportstadion — DIF Kampsportsförening på Stockholm Stadion',
-  description:
-    'Kampsportstadion på Stockholm Stadion. Thaiboxning, BJJ, MMA, kampsportsfys och barnträning för alla nivåer. En ideell idrottsförening i Djurgårdens IF.',
+  metadataBase: new URL(SITE_URL),
 }
 
 export default function RootLayout({

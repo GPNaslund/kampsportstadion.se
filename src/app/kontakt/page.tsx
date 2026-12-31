@@ -5,11 +5,13 @@ import Footer from '@/components/ui/footer';
 import PageHeader from '@/components/ui/page-header';
 import Eyebrow from '@/components/ui/eyebrow';
 import Divider from '@/components/ui/divider';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Kontakt — Kampsportstadion',
+export const metadata = pageMetadata({
+  path: '/kontakt',
+  title: 'Kontakt och adress, Stockholm Stadion',
   description: 'Kontaktuppgifter, öppettider och styrelse för Kampsportstadion.',
-};
+});
 
 export default function ContactPage() {
   return (

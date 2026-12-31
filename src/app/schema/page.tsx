@@ -5,12 +5,14 @@ import Eyebrow from '@/components/ui/eyebrow';
 import Navbar from '@/components/ui/navbar';
 import Section from '@/components/ui/section';
 import Schedule from '@/components/schedule/schedule';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Schema — Kampsportstadion',
+export const metadata = pageMetadata({
+  path: '/schema',
+  title: 'Träningsschema: thaiboxning, BJJ, MMA',
   description:
     'Veckoschema för Kampsportstadion på Stockholm Stadion. Thaiboxning, BJJ, MMA, kampsportsfys och barngrupper.',
-};
+});
 
 export default function SchemaPage() {
   return (

@@ -1,6 +1,9 @@
 # Ensure mod_rewrite is enabled
 RewriteEngine On
 
+# Unknown addresses get the site's own "not found" page with status 404
+ErrorDocument 404 /404.html
+
 # Force HTTPS for all traffic
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -9,11 +12,16 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^kampsportstadion\.se [NC]
 RewriteRule ^ https://www.kampsportstadion.se%{REQUEST_URI} [L,R=301]
 
-# Check if .html version of the requested resource exists
+# The English start page is served at /en/, because /en is also a folder
+RewriteRule ^en/$ en.html [L]
+
+# Trailing slash: redirect /klasser/ to /klasser
+RewriteCond %{PATH_INFO} ^/$
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)/$ https://www.kampsportstadion.se/$1 [L,R=301]
+
+# Serve /klasser from klasser.html. Without the PATH_INFO condition an address
+# like /klasser/x also matches, loops and ends in a server error.
+RewriteCond %{PATH_INFO} ^$
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ $1.html [L]
-
-# Fallback: Serve index.html for any other request
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [L]

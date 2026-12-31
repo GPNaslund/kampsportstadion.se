@@ -140,3 +140,20 @@ export function durationLabel(s: Session): string {
   const mins = toMinutes(s.end) - toMinutes(s.start);
   return `${mins} min`;
 }
+
+// Which sessions each page shows.
+const adult = (s: Session) => !s.isKids && !s.title.includes('Ungdom');
+const pick = (test: (s: Session) => boolean) => SESSIONS.filter(test);
+
+export const GROUP_SESSIONS = {
+  thai: pick((s) => s.family === 'thai' && adult(s)),
+  bjj: pick((s) => s.family === 'bjj' && adult(s)),
+  mma: pick((s) => (s.family === 'mma' || s.family === 'sw') && adult(s)),
+  fys: pick((s) => s.family === 'fys'),
+  npf: pick((s) => s.family === 'npf'),
+  kampsportlek: pick((s) => s.title.includes('Kampsportlek')),
+  thaiKids7: pick((s) => s.title.includes('Thaiboxning') && s.ageNote === '7–9 år'),
+  thaiKids9: pick((s) => s.title.includes('Thaiboxning') && s.ageNote === '9–12 år'),
+  bjjKids: pick((s) => s.family === 'bjj' && !!s.isKids),
+  youth: pick((s) => s.title.includes('Ungdom')),
+};

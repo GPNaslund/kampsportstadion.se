@@ -12,7 +12,31 @@ export const PAGES = [
   '/foretag',
   '/sociala-projekt',
   '/kontakt',
+  '/thaiboxning',
+  '/bjj',
+  '/mma',
+  '/kampsportsfys',
+  '/barn',
+  '/ungdom',
+  '/npf',
+  '/barnkalas',
+  '/nyborjare',
+  '/en/',
+  '/en/classes',
+  '/en/membership',
+  '/en/contact',
 ] as const;
+
+export type PagePath = (typeof PAGES)[number];
+export type Locale = 'sv' | 'en';
+
+/** Pages that exist in both languages, Swedish first. */
+export const TRANSLATIONS: [PagePath, PagePath][] = [
+  ['/', '/en/'],
+  ['/klasser', '/en/classes'],
+  ['/medlemskap', '/en/membership'],
+  ['/kontakt', '/en/contact'],
+];
 
 /** Title, canonical address and link preview for one page. */
 export function pageMetadata({
@@ -20,23 +44,32 @@ export function pageMetadata({
   title,
   description,
 }: {
-  path: (typeof PAGES)[number];
+  path: PagePath;
   title: string;
   description: string;
 }): Metadata {
   const fullTitle = `${title} | Kampsportstadion`;
+  const english = path.startsWith('/en/');
+  const pair = TRANSLATIONS.find((p) => p.includes(path));
   return {
     title: fullTitle,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: `${SITE_URL}${path}`,
+      languages: pair && {
+        sv: `${SITE_URL}${pair[0]}`,
+        en: `${SITE_URL}${pair[1]}`,
+        'x-default': `${SITE_URL}${pair[0]}`,
+      },
+    },
     openGraph: {
       title: fullTitle,
       description,
-      url: path,
+      url: `${SITE_URL}${path}`,
       siteName: 'Kampsportstadion',
-      locale: 'sv_SE',
+      locale: english ? 'en_GB' : 'sv_SE',
       type: 'website',
-      images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Thaiboxningsträning på Kampsportstadion' }],
+      images: [{ url: '/og.jpg', width: 1200, height: 630, alt: english ? 'Thai boxing at Kampsportstadion' : 'Thaiboxningsträning på Kampsportstadion' }],
     },
     twitter: { card: 'summary_large_image' },
   };

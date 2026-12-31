@@ -151,3 +151,12 @@ export const MEMBERSHIP_TERMS: { heading: string; body: string }[] = [
     body: 'Vid uppsägning av medlemskap, maila ditt namn, personnummer och kortnummer till info@kampsportstadion.se. Vi skickar alltid en bekräftelse på din uppsägelse, ifall du har sagt upp ditt medlemskap men inte erhåller en bekräftelse så kontakta oss snarast. Återbetalning av medlemsavgifter som uppstått pga bristande förfarande vid uppsägning återbetalas ej. Lämna in ditt medlemskort efter sista passet för avslutande av medlemskap. Gäller alla medlemskap.',
   },
 ];
+
+/** Plans by title, in the given order. Fails the build if a title has changed. */
+export function plans(...titles: string[]): MembershipPlan[] {
+  return titles.map((title) => {
+    const plan = MEMBERSHIP_PLANS.find((p) => p.title === title);
+    if (!plan) throw new Error(`No membership plan called ${title}`);
+    return plan;
+  });
+}

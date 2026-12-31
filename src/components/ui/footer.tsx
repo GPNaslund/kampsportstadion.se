@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Container from './container';
+import { NAV_TRAINING } from './navbar-links';
+import type { Locale } from '@/lib/seo';
 
 const NAV = [
   { href: '/klasser', label: 'Klasser' },
@@ -11,7 +13,14 @@ const NAV = [
   { href: '/kontakt', label: 'Kontakt' },
 ];
 
-export default function Footer() {
+const NAV_EN = [
+  { href: '/en/classes', label: 'Classes' },
+  { href: '/en/membership', label: 'Membership' },
+  { href: '/en/contact', label: 'Contact' },
+];
+
+export default function Footer({ locale = 'sv' }: { locale?: Locale }) {
+  const en = locale === 'en';
   const year = new Date().getFullYear();
   return (
     <footer className="bg-ink-deep text-paper">
@@ -30,7 +39,9 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-paper/85">
-              En ideell idrottsförening i Djurgårdens IF. Kampsport för alla, från barngrupp till tävlingselit, på Stockholm Stadion sedan över ett decennium.
+              {en
+                ? 'A non-profit sports club in Djurgårdens IF. Martial arts for everyone, from children to elite competitors, at Stockholm Stadion for over a decade.'
+                : 'En ideell idrottsförening i Djurgårdens IF. Kampsport för alla, från barngrupp till tävlingselit, på Stockholm Stadion sedan över ett decennium.'}
             </p>
             <div className="mt-6 flex items-center gap-3">
               <SocialIcon href="https://instagram.com/kampsportstadion" label="Instagram">
@@ -47,40 +58,65 @@ export default function Footer() {
 
           {/* Sitemap */}
           <div className="w-900:col-span-3">
-            <p className="eyebrow text-paper/85 mb-4">Sidor</p>
+            <p className="eyebrow text-paper/85 mb-4">{en ? 'Pages' : 'Sidor'}</p>
             <ul className="space-y-2 text-[15px]">
-              {NAV.map((l) => (
+              {(en ? NAV_EN : NAV).map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-paper hover:text-accent transition-colors">
                     {l.label}
                   </Link>
                 </li>
               ))}
+              <li>
+                {/* A plain link: the languages have separate html elements */}
+                <a href={en ? '/' : '/en/'} hrefLang={en ? 'sv' : 'en'} lang={en ? 'sv' : 'en'} className="text-paper hover:text-accent transition-colors">
+                  {en ? 'Svenska' : 'English'}
+                </a>
+              </li>
             </ul>
+            {!en && (
+              <>
+                <p className="eyebrow text-paper/85 mt-8 mb-4">Träning</p>
+                <ul className="space-y-2 text-[15px]">
+                  {NAV_TRAINING.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="text-paper hover:text-accent transition-colors">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
 
           {/* Contact */}
           <div className="w-900:col-span-4">
-            <p className="eyebrow text-paper/85 mb-4">Kontakt</p>
+            <p className="eyebrow text-paper/85 mb-4">{en ? 'Contact' : 'Kontakt'}</p>
             <ul className="space-y-2 text-[15px]">
               <li><a className="text-paper hover:text-accent" href="mailto:info@kampsportstadion.se">info@kampsportstadion.se</a></li>
               <li><a className="text-paper hover:text-accent" href="tel:0766082803">076-608 28 03</a></li>
               <li className="text-paper/85">Lidingövägen 1, 114 33 Stockholm</li>
             </ul>
 
-            <p className="eyebrow text-paper/85 mt-8 mb-4">Öppettider</p>
-            <ul className="space-y-1 text-[14px] text-paper/85 tabular">
-              <li className="flex gap-3"><span className="w-28">Mån–Tor</span><span>16.30 – 19.30</span></li>
-              <li className="flex gap-3"><span className="w-28">Lördag</span><span>09.30 – 13.30</span></li>
-              <li className="flex gap-3"><span className="w-28">Söndag</span><span>10.30 – 13.30</span></li>
-              <li className="text-paper/75 mt-1">Stängt röda dagar samt sommar och jul.</li>
-            </ul>
+            {/* Not in English until the club has confirmed the hours */}
+            {!en && (
+              <>
+                <p className="eyebrow text-paper/85 mt-8 mb-4">Öppettider</p>
+                <ul className="space-y-1 text-[14px] text-paper/85 tabular">
+                  <li className="flex gap-3"><span className="w-28">Mån–Tor</span><span>16.30 – 19.30</span></li>
+                  <li className="flex gap-3"><span className="w-28">Lördag</span><span>09.30 – 13.30</span></li>
+                  <li className="flex gap-3"><span className="w-28">Söndag</span><span>10.30 – 13.30</span></li>
+                  <li className="text-paper/75 mt-1">Stängt röda dagar samt sommar och jul.</li>
+                </ul>
+              </>
+            )}
           </div>
         </div>
 
         <div className="mt-16 pt-6 border-t border-paper/30 flex flex-col w-625:flex-row gap-3 w-625:justify-between text-[12px] text-paper/75 tabular">
-          <p>© {year} Djurgårdens IF Kampsport · Idrottsförening · Stockholm Stadion sedan 1912</p>
-          <p>Org.nr · 802468-1754</p>
+          <p>© {year} Djurgårdens IF Kampsport · {en ? 'Sports club · Stockholm Stadion since 1912' : 'Idrottsförening · Stockholm Stadion sedan 1912'}</p>
+          <p>{en ? 'Reg. no.' : 'Org.nr'} · 802468-1754</p>
         </div>
       </Container>
     </footer>

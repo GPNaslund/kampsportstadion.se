@@ -3,6 +3,7 @@ import Section from '@/components/ui/section';
 import Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
 import PageHeader from '@/components/ui/page-header';
+import Button from '@/components/ui/button';
 import classes, { WorkoutClass } from '@/data/classes';
 import { pageMetadata } from '@/lib/seo';
 
@@ -58,7 +59,7 @@ function ClassEntry({
   total: number;
   isLast: boolean;
 }) {
-  const { header, description, levels, rawHtml } = item;
+  const { header, description, levels, rawHtml, page } = item;
   return (
     <article
       className={`grid w-900:grid-cols-12 gap-6 w-900:gap-12 py-10 w-900:py-14 ${isLast ? '' : 'border-b border-graphite-300'}`}
@@ -102,6 +103,12 @@ function ClassEntry({
             className="mt-6 text-[15px] text-ink-soft leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-graphite-300 hover:[&_a]:text-accent hover:[&_a]:decoration-accent"
             dangerouslySetInnerHTML={{ __html: rawHtml }}
           />
+        )}
+
+        {page && (
+          <Button href={page} variant="link" className="mt-6 text-[15px]">
+            Mer om {header}
+          </Button>
         )}
       </div>
     </article>

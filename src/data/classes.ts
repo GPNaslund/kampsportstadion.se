@@ -3,6 +3,7 @@ export interface WorkoutClass {
   description: string;
   levels: WorkoutClassLevel[];
   rawHtml: string | null;
+  page?: string;      // the page with times and prices
 }
 
 export interface WorkoutClassLevel {
@@ -11,6 +12,7 @@ export interface WorkoutClassLevel {
 }
 
 const thaiBoxning: WorkoutClass = {
+  page: '/thaiboxning',
   header: "Thaiboxning",
   description: "Här lär du dig grunderna i thaiboxning. Slag, spark, armbågar, knän och clinch. En utmanande och rolig sport där man ständigt utvecklas och lär sig något nytt.",
   levels: [
@@ -31,6 +33,7 @@ const thaiBoxning: WorkoutClass = {
 };
 
 const bjj: WorkoutClass = {
+  page: '/bjj',
   header: "BJJ",
   description: "Brasiliansk Jiu-Jitsu är en kampsport som härstammar från Brasilien och är en form av Jiu-Jitsu. Sporten betonar markkamp och grappling-tekniker, med fokus på att använda grepp och lås för att ta ner och kontrollera motståndaren. Bjj fokuserar på markkamp, submission-tekniker och kontroll. Man tränar i GI (dräkt)",
   levels: [
@@ -51,6 +54,7 @@ const bjj: WorkoutClass = {
 };
 
 const mmaSw: WorkoutClass = {
+  page: '/mma',
   header: "MMA/SW",
   description: "Mixed Martial Arts (MMA) är en sport med sparkar, slag, kast och markkamp med inriktning på fullkontakt. Vi tränar stående och mark (SW).",
   levels: [
@@ -71,6 +75,7 @@ const mmaSw: WorkoutClass = {
 };
 
 const kampsportstadionUngdom: WorkoutClass = {
+  page: '/ungdom',
   header: "Kampsportstadion Ungdom",
   description: "",
   levels: [
@@ -87,6 +92,7 @@ const kampsportstadionUngdom: WorkoutClass = {
 };
 
 const kampsportstadionBarngrupp: WorkoutClass = {
+  page: '/barn',
   header: "Kampsportstadion Barngrupp",
   description: "",
   levels: [
@@ -107,6 +113,7 @@ const kampsportstadionBarngrupp: WorkoutClass = {
 };
 
 const kampsportsFys: WorkoutClass = {
+  page: '/kampsportsfys',
   header: "Kampsportsfys",
   description: "Funktionell styrka med kampsportsmoment. Effektiv och rolig träning. Utmanande utan att man behöver slåss med någon. Passar för alla och inga förkunskaper krävs.",
   levels: [],
@@ -114,6 +121,7 @@ const kampsportsFys: WorkoutClass = {
 };
 
 const dunkarDax: WorkoutClass = {
+  page: '/kampsportsfys',
   header: "Dunkardax/Cirkelfys",
   description: "90 minuter cirkelträning med kampsport moment. Ett fyspass med högt tempo, styrka och flås! Passar för alla och inga förkunskaper krävs.",
   levels: [],
@@ -128,6 +136,7 @@ const gym: WorkoutClass = {
 };
 
 const awAfterWork: WorkoutClass = {
+  page: '/foretag',
   header: "AW/After work",
   description: "Byt ut ölen med en Nocco och dra med kollegor och vänner på ett After Workout pass! 60 minuters grym träning!",
   levels: [],
@@ -142,6 +151,7 @@ const smallGroup: WorkoutClass = {
 };
 
 const barnkalas: WorkoutClass = {
+  page: '/barnkalas',
   header: "Barnkalas",
   description: "2500 kr för en timme i salen. Instruktör från Kampsportstadion kommer hålla ett 45 minuters pass för barnen. Godis och fika tar man med själva.",
   levels: [],
@@ -171,4 +181,5 @@ const classes: WorkoutClass[] = [
   recoveryRoom,
 ];
 
+export { thaiBoxning, bjj, mmaSw, kampsportsFys, dunkarDax, smallGroup, barnkalas };
 export default classes;

@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { NAV_TRAINING } from './navbar-links';
+import { TRANSLATIONS, type Locale } from '@/lib/seo';
 
 const PRIMARY = [
   { href: '/', label: 'Hem' },
@@ -18,13 +20,52 @@ const SECONDARY = [
   { href: '/kontakt', label: 'Kontakt' },
 ];
 
-const ALL = [...PRIMARY, ...SECONDARY];
+const PRIMARY_EN = [
+  { href: '/en', label: 'Home' },
+  { href: '/en/classes', label: 'Classes' },
+  { href: '/en/membership', label: 'Membership' },
+  { href: '/en/contact', label: 'Contact' },
+];
+
+const TEXT = {
+  sv: {
+    home: 'Kampsportstadion — startsida', nav: 'Primär navigation', join: 'Bli medlem', open: 'Öppna meny',
+    close: 'Stäng meny', menu: 'Meny', shut: 'Stäng', buy: 'Köp medlemskap', contact: 'Kontakt', follow: 'Följ oss',
+  },
+  en: {
+    home: 'Kampsportstadion, home', nav: 'Primary navigation', join: 'Join', open: 'Open menu',
+    close: 'Close menu', menu: 'Menu', shut: 'Close', buy: 'Buy membership', contact: 'Contact', follow: 'Follow us',
+  },
+};
+
+/** The same page in the other language, or its start page. */
+function otherLanguage(pathname: string, locale: Locale): string {
+  const [from, to] = locale === 'en' ? [1, 0] : [0, 1];
+  const bare = (p: string) => p.replace(/\/$/, '');
+  const pair = TRANSLATIONS.find((p) => bare(p[from]) === bare(pathname));
+  return pair ? pair[to] : TRANSLATIONS[0][to];
+}
 
 const MEMBERSHIP_URL =
   'https://www.gymcontrol.se/global/webshop/index.php?uid=8975&action=home';
 
-export default function Navbar({ overImage = false }: { overImage?: boolean }) {
+export default function Navbar({ overImage = false, locale = 'sv' }: { overImage?: boolean; locale?: Locale }) {
   const pathname = usePathname();
+  const en = locale === 'en';
+  const t = TEXT[locale];
+  const primary = en ? PRIMARY_EN : PRIMARY;
+  const all = en ? PRIMARY_EN : [...PRIMARY, ...SECONDARY];
+  const home = en ? '/en' : '/';
+  const language = (
+    <a
+      href={otherLanguage(pathname, locale)}
+      hrefLang={en ? 'sv' : 'en'}
+      lang={en ? 'sv' : 'en'}
+      className="text-[15px] text-ink underline underline-offset-4 decoration-graphite-300 hover:text-accent hover:decoration-accent"
+    >
+      {en ? 'Svenska' : 'English'}
+    </a>
+  );
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -60,7 +101,7 @@ export default function Navbar({ overImage = false }: { overImage?: boolean }) {
       >
         <div className="max-w-wide mx-auto edge h-20 w-900:h-24 flex items-center justify-between gap-6">
           {/* Wordmark */}
-          <Link href="/" className={`flex items-center gap-3 w-900:gap-4 ${inkColor} transition-colors`} aria-label="Kampsportstadion — startsida">
+          <Link href={home} className={`flex items-center gap-3 w-900:gap-4 ${inkColor} transition-colors`} aria-label={t.home}>
             <img src="/dif.png" alt="" width={56} height={56} className="w-12 h-12 w-900:w-14 w-900:h-14 object-contain" />
             <img
               src={overImage && !scrolled ? '/ks-logo-vector-white.svg' : '/ks-logo-vector.svg'}
@@ -72,8 +113,8 @@ export default function Navbar({ overImage = false }: { overImage?: boolean }) {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden w-900:flex items-center gap-1" aria-label="Primär navigation">
-            {PRIMARY.map((l) => {
+          <nav className="hidden w-900:flex items-center gap-1" aria-label={t.nav}>
+            {primary.map((l) => {
               const active = pathname === l.href;
               return (
                 <Link
@@ -96,12 +137,12 @@ export default function Navbar({ overImage = false }: { overImage?: boolean }) {
               rel="noopener noreferrer"
               className="ml-1 inline-flex items-center h-10 px-4 text-[14px] font-medium rounded-full bg-ink text-paper border border-ink hover:bg-accent hover:border-accent transition-colors"
             >
-              Bli medlem
+              {t.join}
             </a>
             <button
               onClick={() => setOpen(true)}
               className={`ml-2 w-10 h-10 inline-flex items-center justify-center rounded-full border ${overImage && !scrolled ? 'border-paper/40 text-paper' : 'border-graphite-300 text-ink'} hover:border-accent hover:text-accent transition-colors`}
-              aria-label="Öppna meny"
+              aria-label={t.open}
               aria-expanded={open}
             >
               <Hamburger open={false} />
@@ -112,11 +153,11 @@ export default function Navbar({ overImage = false }: { overImage?: boolean }) {
           <button
             onClick={() => setOpen(true)}
             className={`w-900:hidden h-10 px-4 inline-flex items-center gap-2 rounded-full border ${overImage && !scrolled ? 'border-paper/50 text-paper' : 'border-graphite-300 text-ink'}`}
-            aria-label="Öppna meny"
+            aria-label={t.open}
             aria-expanded={open}
           >
             <Hamburger open={false} />
-            <span className="text-sm">Meny</span>
+            <span className="text-sm">{t.menu}</span>
           </button>
         </div>
       </header>
@@ -130,15 +171,15 @@ export default function Navbar({ overImage = false }: { overImage?: boolean }) {
         <button
           className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
           onClick={() => setOpen(false)}
-          aria-label="Stäng meny"
+          aria-label={t.close}
           tabIndex={open ? 0 : -1}
         />
         <div
-          className={`absolute top-0 right-0 left-0 bg-paper border-b border-graphite-300 shadow-[0_30px_80px_-30px_rgba(15,16,18,0.30)] transition-transform duration-500 ease-out-quint ${open ? 'translate-y-0' : '-translate-y-full'}`}
+          className={`absolute top-0 right-0 left-0 max-h-[100dvh] overflow-y-auto bg-paper border-b border-graphite-300 shadow-[0_30px_80px_-30px_rgba(15,16,18,0.30)] transition-transform duration-500 ease-out-quint ${open ? 'translate-y-0' : '-translate-y-full'}`}
         >
           <div className="max-w-wide mx-auto edge pt-6 pb-10 w-900:pt-8 w-900:pb-16">
             <div className="flex items-center justify-between h-14">
-              <Link href="/" className="flex items-center gap-3 text-ink">
+              <Link href={home} className="flex items-center gap-3 text-ink">
                 <img src="/dif.png" alt="" width={56} height={56} className="w-12 h-12 object-contain" />
                 <img
                   src="/ks-logo-vector.svg"
@@ -151,10 +192,10 @@ export default function Navbar({ overImage = false }: { overImage?: boolean }) {
               <button
                 onClick={() => setOpen(false)}
                 className="h-10 px-4 inline-flex items-center gap-2 rounded-full border border-graphite-300 text-ink hover:border-accent hover:text-accent transition-colors"
-                aria-label="Stäng meny"
+                aria-label={t.close}
               >
                 <Hamburger open={true} />
-                <span className="text-sm">Stäng</span>
+                <span className="text-sm">{t.shut}</span>
               </button>
             </div>
 
@@ -162,7 +203,7 @@ export default function Navbar({ overImage = false }: { overImage?: boolean }) {
               <div className="w-900:col-span-8">
                 <p className="eyebrow mb-6">Navigation</p>
                 <ul className="grid w-450:grid-cols-2 gap-y-4 gap-x-10">
-                  {ALL.map((l, i) => {
+                  {all.map((l, i) => {
                     const active = pathname === l.href;
                     return (
                       <li key={l.href}>
@@ -185,22 +226,37 @@ export default function Navbar({ overImage = false }: { overImage?: boolean }) {
                     );
                   })}
                 </ul>
+                {!en && (
+                  <>
+                    <p className="eyebrow mt-10 mb-4">Träning</p>
+                    <ul className="flex flex-wrap gap-x-6 gap-y-3 text-[16px]">
+                      {NAV_TRAINING.map((l) => (
+                        <li key={l.href}>
+                          <Link href={l.href} className={pathname === l.href ? 'text-accent' : 'text-ink hover:text-accent'}>
+                            {l.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
 
               <aside className="w-900:col-span-4 flex flex-col gap-6">
+                <div>{language}</div>
                 <div>
-                  <p className="eyebrow mb-3">Bli medlem</p>
+                  <p className="eyebrow mb-3">{t.join}</p>
                   <a
                     href={MEMBERSHIP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center h-12 px-6 text-sm font-medium rounded-full bg-ink text-paper hover:bg-accent transition-colors"
                   >
-                    Köp medlemskap
+                    {t.buy}
                   </a>
                 </div>
                 <div>
-                  <p className="eyebrow mb-3">Kontakt</p>
+                  <p className="eyebrow mb-3">{t.contact}</p>
                   <ul className="space-y-1 text-[15px] text-ink-soft">
                     <li><a className="hover:text-accent" href="mailto:info@kampsportstadion.se">info@kampsportstadion.se</a></li>
                     <li><a className="hover:text-accent" href="tel:0766082803">076-608 28 03</a></li>
@@ -208,7 +264,7 @@ export default function Navbar({ overImage = false }: { overImage?: boolean }) {
                   </ul>
                 </div>
                 <div>
-                  <p className="eyebrow mb-3">Följ oss</p>
+                  <p className="eyebrow mb-3">{t.follow}</p>
                   <ul className="flex gap-3">
                     <li>
                       <a href="https://instagram.com/kampsportstadion" target="_blank" rel="noopener noreferrer" className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-graphite-300 hover:border-accent hover:text-accent transition-colors" aria-label="Instagram">

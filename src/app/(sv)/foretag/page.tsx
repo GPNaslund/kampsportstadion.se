@@ -4,6 +4,8 @@ import Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
 import PageHeader from '@/components/ui/page-header';
 import Eyebrow from '@/components/ui/eyebrow';
+import InfoBlock from '@/components/ui/info-block';
+import { smallGroup } from '@/data/classes';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -87,6 +89,20 @@ export default function CompanyPage() {
             </div>
           </Container>
         </Section>
+        <InfoBlock
+          title={smallGroup.header}
+          rows={[
+            { label: 'Upp till 4 personer', body: smallGroup.description },
+            {
+              label: 'Intresseanmälan',
+              body: (
+                <a className="text-ink underline underline-offset-4 decoration-graphite-300 hover:text-accent" href="mailto:info@kampsportstadion.se">
+                  info@kampsportstadion.se
+                </a>
+              ),
+            },
+          ]}
+        />
       </main>
       <Footer />
     </>

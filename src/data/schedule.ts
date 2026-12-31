@@ -140,3 +140,30 @@ export function durationLabel(s: Session): string {
   const mins = toMinutes(s.end) - toMinutes(s.start);
   return `${mins} min`;
 }
+
+// Which sessions each page shows.
+const adult = (s: Session) => !s.isKids && !/ungdom/i.test(s.title);
+const pick = (test: (s: Session) => boolean) => SESSIONS.filter(test);
+
+export const GROUP_SESSIONS = {
+  thai: pick((s) => s.family === 'thai' && adult(s)),
+  bjj: pick((s) => s.family === 'bjj' && adult(s)),
+  mma: pick((s) => (s.family === 'mma' || s.family === 'sw') && adult(s)),
+  fys: pick((s) => s.family === 'fys'),
+  npf: pick((s) => s.family === 'npf'),
+  kampsportlek: pick((s) => /kampsportlek/i.test(s.title)),
+  thaiKids7: pick((s) => /thaiboxning/i.test(s.title) && s.ageNote === '7–9 år'),
+  thaiKids9: pick((s) => /thaiboxning/i.test(s.title) && s.ageNote === '9–12 år'),
+  bjjKids: pick((s) => s.family === 'bjj' && !!s.isKids),
+  youth: pick((s) => /ungdom/i.test(s.title)),
+};
+
+// The pages pick classes by title and age, so a new or renamed class could
+// silently vanish from them. Stop the build instead.
+const ON_NO_PAGE = ['After School'];
+const placed = new Set(Object.values(GROUP_SESSIONS).flat());
+const lost = SESSIONS.filter((s) => !placed.has(s) && !ON_NO_PAGE.includes(s.title)).map((s) => `${s.day} ${s.start} ${s.title}`);
+const empty = Object.entries(GROUP_SESSIONS).filter(([, sessions]) => sessions.length === 0).map(([group]) => group);
+if (lost.length || empty.length) {
+  throw new Error(`Schedule: classes on no page: [${lost.join(', ')}], groups without classes: [${empty.join(', ')}]`);
+}

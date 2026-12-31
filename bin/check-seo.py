@@ -8,8 +8,9 @@
 Usage: npm run build && uv run bin/check-seo.py [folder]
 
 Every page needs one h1, its own title and description, a canonical address, a
-link preview with an existing 1200x630 image, valid structured data and working
-internal links and mailto links. The sitemap must list exactly the built pages.
+link preview with an existing 1200x630 image, valid structured data, the right
+language and working internal links and mailto links. Translated pages must
+point to each other. The sitemap must list exactly the built pages.
 Prints each problem and exits 1 if there are any.
 """
 import json
@@ -71,12 +72,17 @@ def check_links(page: str, soup: BeautifulSoup) -> None:
                     fail(page, f"broken mail link {target!r}")
             elif target.startswith("/") and not exists(urlsplit(target).path):
                 fail(page, f"link to missing {target}")
+            elif target == "/en":
+                fail(page, "link to /en, which redirects to /en/")
+            elif target == "/" and page.startswith("/en") and element.get("hreflang") != "sv":
+                fail(page, "English page links to the Swedish start page")
     for image in soup.find_all(["img", "source"], srcset=True):
         for part in image["srcset"].split(","):
             if not exists(part.split()[0]):
                 fail(page, f"image missing {part.split()[0]}")
 
 
+versions: dict[str, dict[str, str]] = {}
 seen: dict[str, dict[str, str]] = {"title": {}, "description": {}}
 for page, soup in pages.items():
     meta = {m.get("property") or m.get("name"): m.get("content", "") for m in soup.find_all("meta")}
@@ -105,12 +111,29 @@ for page, soup in pages.items():
     if not meta.get("og:image", "").startswith(SITE) or not image.is_file() or jpeg_size(image) != (1200, 630):
         fail(page, f"link preview image {meta.get('og:image')}")
 
+    language = "en" if page == "/en" or page.startswith("/en/") else "sv"
+    if soup.html.get("lang") != language:
+        fail(page, f"html lang is {soup.html.get('lang')}")
+    versions[page] = {
+        link["hreflang"]: urlsplit(link["href"]).path.rstrip("/") or "/"
+        for link in soup.find_all("link", rel="alternate", hreflang=True)
+    }
+    if language == "en" and not versions[page]:
+        fail(page, "no hreflang")
+    if versions[page] and versions[page].get(language) != page:
+        fail(page, f"hreflang does not include the page itself: {versions[page]}")
+
     for script in soup.find_all("script", type="application/ld+json"):
         try:
             json.loads(script.string)
         except ValueError as error:
             fail(page, f"structured data: {error}")
     check_links(page, soup)
+
+for page, links in versions.items():
+    for target in links.values():
+        if versions.get(target) != links:
+            fail(page, f"{target} does not point back with hreflang")
 
 club = [json.loads(s.string) for s in pages["/"].find_all("script", type="application/ld+json")]
 # A new fact needs a source before it is added here. Opening hours and founding

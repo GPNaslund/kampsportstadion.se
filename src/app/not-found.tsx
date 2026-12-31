@@ -1,3 +1,4 @@
+import HtmlShell from '@/components/html-shell';
 import Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
 import PageHeader from '@/components/ui/page-header';
@@ -9,7 +10,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <>
+    <HtmlShell lang="sv">
       <Navbar />
       <main>
         <PageHeader
@@ -25,6 +26,6 @@ export default function NotFound() {
         </div>
       </main>
       <Footer />
-    </>
+    </HtmlShell>
   );
 }

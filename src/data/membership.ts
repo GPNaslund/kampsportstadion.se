@@ -13,6 +13,7 @@ export interface MembershipPlan {
   prices: PlanLine[];
   body: string[];     // paragraphs
   highlight?: boolean;
+  needsStudentCard?: boolean;
 }
 
 export const PLAN_GROUP_LABELS: Record<PlanGroup, string> = {
@@ -62,6 +63,7 @@ export const MEMBERSHIP_PLANS: MembershipPlan[] = [
       'Träna så mycket du vill, välj bland alla pass, tillgång till gymmet.',
       'Giltigt CSN-kort krävs. 12 månaders bindningstid.',
     ],
+    needsStudentCard: true,
   },
   {
     group: 'ungdom',
@@ -129,10 +131,12 @@ export const MEMBERSHIP_PLANS: MembershipPlan[] = [
   },
 ];
 
+export const MEMBERSHIP_FEE = '500:-/år';
+
 export const MEMBERSHIP_TERMS: { heading: string; body: string }[] = [
   {
     heading: 'Medlemsavgift',
-    body: 'Medlemsavgift om 500:-/år är obligatorisk oavsett medlemskap, inkluderar idrottsförsäkring hos Folksam. Betalas på plats alt läggs till på första autogirodragningen.',
+    body: `Medlemsavgift om ${MEMBERSHIP_FEE} är obligatorisk oavsett medlemskap, inkluderar idrottsförsäkring hos Folksam. Betalas på plats alt läggs till på första autogirodragningen.`,
   },
   {
     heading: 'Uppsägning',
@@ -151,3 +155,12 @@ export const MEMBERSHIP_TERMS: { heading: string; body: string }[] = [
     body: 'Vid uppsägning av medlemskap, maila ditt namn, personnummer och kortnummer till info@kampsportstadion.se. Vi skickar alltid en bekräftelse på din uppsägelse, ifall du har sagt upp ditt medlemskap men inte erhåller en bekräftelse så kontakta oss snarast. Återbetalning av medlemsavgifter som uppstått pga bristande förfarande vid uppsägning återbetalas ej. Lämna in ditt medlemskort efter sista passet för avslutande av medlemskap. Gäller alla medlemskap.',
   },
 ];
+
+/** Plans by title, in the given order. Fails the build if a title has changed. */
+export function plans(...titles: string[]): MembershipPlan[] {
+  return titles.map((title) => {
+    const plan = MEMBERSHIP_PLANS.find((p) => p.title === title);
+    if (!plan) throw new Error(`No membership plan called ${title}`);
+    return plan;
+  });
+}

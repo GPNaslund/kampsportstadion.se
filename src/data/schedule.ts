@@ -157,3 +157,13 @@ export const GROUP_SESSIONS = {
   bjjKids: pick((s) => s.family === 'bjj' && !!s.isKids),
   youth: pick((s) => s.title.includes('Ungdom')),
 };
+
+// The pages pick classes by title and age, so a new or renamed class could
+// silently vanish from them. Stop the build instead.
+const ON_NO_PAGE = ['After School'];
+const placed = new Set(Object.values(GROUP_SESSIONS).flat());
+const lost = SESSIONS.filter((s) => !placed.has(s) && !ON_NO_PAGE.includes(s.title)).map((s) => `${s.day} ${s.start} ${s.title}`);
+const empty = Object.entries(GROUP_SESSIONS).filter(([, sessions]) => sessions.length === 0).map(([group]) => group);
+if (lost.length || empty.length) {
+  throw new Error(`Schedule: classes on no page: [${lost.join(', ')}], groups without classes: [${empty.join(', ')}]`);
+}

@@ -142,7 +142,7 @@ export function durationLabel(s: Session): string {
 }
 
 // Which sessions each page shows.
-const adult = (s: Session) => !s.isKids && !s.title.includes('Ungdom');
+const adult = (s: Session) => !s.isKids && !/ungdom/i.test(s.title);
 const pick = (test: (s: Session) => boolean) => SESSIONS.filter(test);
 
 export const GROUP_SESSIONS = {
@@ -151,11 +151,11 @@ export const GROUP_SESSIONS = {
   mma: pick((s) => (s.family === 'mma' || s.family === 'sw') && adult(s)),
   fys: pick((s) => s.family === 'fys'),
   npf: pick((s) => s.family === 'npf'),
-  kampsportlek: pick((s) => s.title.includes('Kampsportlek')),
-  thaiKids7: pick((s) => s.title.includes('Thaiboxning') && s.ageNote === '7–9 år'),
-  thaiKids9: pick((s) => s.title.includes('Thaiboxning') && s.ageNote === '9–12 år'),
+  kampsportlek: pick((s) => /kampsportlek/i.test(s.title)),
+  thaiKids7: pick((s) => /thaiboxning/i.test(s.title) && s.ageNote === '7–9 år'),
+  thaiKids9: pick((s) => /thaiboxning/i.test(s.title) && s.ageNote === '9–12 år'),
   bjjKids: pick((s) => s.family === 'bjj' && !!s.isKids),
-  youth: pick((s) => s.title.includes('Ungdom')),
+  youth: pick((s) => /ungdom/i.test(s.title)),
 };
 
 // The pages pick classes by title and age, so a new or renamed class could

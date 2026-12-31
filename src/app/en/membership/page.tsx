@@ -39,7 +39,7 @@ export default function Page() {
         title="Good to know"
         aside={<Button href="/medlemskap" variant="link">All terms, in Swedish</Button>}
         rows={[
-          { label: 'Membership fee', body: `SEK ${parseInt(MEMBERSHIP_FEE)} per year on top of every membership. It includes sports insurance with Folksam.` },
+          { label: 'Membership fee', body: `SEK ${MEMBERSHIP_FEE.replace(':-/år', '')} per year on top of every membership. It includes sports insurance with Folksam.` },
           { label: 'Youth group', body: 'Tuesday and Thursday 17.00–18.00.' },
           { label: 'Children', body: 'Ages 4–6: one class a week. Ages 7–12: BJJ or Thai boxing, two classes a week. Breaks in June–August and January.' },
           { label: 'Commitment', body: 'Direct debit runs for at least 12 months for adults and 6 months for youth and students up to 18.' },

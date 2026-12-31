@@ -21,6 +21,8 @@ const NAV_EN = [
 
 export default function Footer({ locale = 'sv' }: { locale?: Locale }) {
   const en = locale === 'en';
+  // Next's Link drops the slash in /en/, which would cost a redirect.
+  const HomeLink = en ? 'a' : Link;
   const year = new Date().getFullYear();
   return (
     <footer className="bg-ink-deep text-paper">
@@ -28,7 +30,7 @@ export default function Footer({ locale = 'sv' }: { locale?: Locale }) {
         <div className="grid w-900:grid-cols-12 gap-12">
           {/* Brand */}
           <div className="w-900:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-4 text-paper">
+            <HomeLink href={en ? '/en/' : '/'} className="inline-flex items-center gap-4 text-paper">
               <img src="/dif.png" alt="" width={72} height={72} className="w-16 h-16 w-900:w-[72px] w-900:h-[72px] object-contain" />
               <img
                 src="/ks-logo.svg"
@@ -37,7 +39,7 @@ export default function Footer({ locale = 'sv' }: { locale?: Locale }) {
                 height={129}
                 className="h-14 w-900:h-16 w-auto object-contain"
               />
-            </Link>
+            </HomeLink>
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-paper/85">
               {en
                 ? 'A non-profit sports club in Djurgårdens IF. Martial arts for everyone, from children to elite competitors, at Stockholm Stadion for over a decade.'

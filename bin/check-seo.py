@@ -72,6 +72,10 @@ def check_links(page: str, soup: BeautifulSoup) -> None:
                     fail(page, f"broken mail link {target!r}")
             elif target.startswith("/") and not exists(urlsplit(target).path):
                 fail(page, f"link to missing {target}")
+            elif target == "/en":
+                fail(page, "link to /en, which redirects to /en/")
+            elif target == "/" and page.startswith("/en") and element.get("hreflang") != "sv":
+                fail(page, "English page links to the Swedish start page")
     for image in soup.find_all(["img", "source"], srcset=True):
         for part in image["srcset"].split(","):
             if not exists(part.split()[0]):

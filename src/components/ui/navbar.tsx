@@ -21,7 +21,7 @@ const SECONDARY = [
 ];
 
 const PRIMARY_EN = [
-  { href: '/en', label: 'Home' },
+  { href: '/en/', label: 'Home' },
   { href: '/en/classes', label: 'Classes' },
   { href: '/en/membership', label: 'Membership' },
   { href: '/en/contact', label: 'Contact' },
@@ -38,10 +38,11 @@ const TEXT = {
   },
 };
 
+const bare = (path: string) => path.replace(/\/$/, '');
+
 /** The same page in the other language, or its start page. */
 function otherLanguage(pathname: string, locale: Locale): string {
   const [from, to] = locale === 'en' ? [1, 0] : [0, 1];
-  const bare = (p: string) => p.replace(/\/$/, '');
   const pair = TRANSLATIONS.find((p) => bare(p[from]) === bare(pathname));
   return pair ? pair[to] : TRANSLATIONS[0][to];
 }
@@ -55,7 +56,10 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
   const t = TEXT[locale];
   const primary = en ? PRIMARY_EN : PRIMARY;
   const all = en ? PRIMARY_EN : [...PRIMARY, ...SECONDARY];
-  const home = en ? '/en' : '/';
+  const home = en ? '/en/' : '/';
+  // Next's Link drops the slash in /en/, which would cost a redirect.
+  const linkFor = (href: string) => (href === '/en/' ? 'a' : Link);
+  const HomeLink = linkFor(home);
   const language = (
     <a
       href={otherLanguage(pathname, locale)}
@@ -68,7 +72,7 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
   );
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -81,6 +85,18 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
     document.body.style.overflow = open ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    closeRef.current?.focus({ preventScroll: true });
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      opener?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -101,7 +117,7 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
       >
         <div className="max-w-wide mx-auto edge h-20 w-900:h-24 flex items-center justify-between gap-6">
           {/* Wordmark */}
-          <Link href={home} className={`flex items-center gap-3 w-900:gap-4 ${inkColor} transition-colors`} aria-label={t.home}>
+          <HomeLink href={home} className={`flex items-center gap-3 w-900:gap-4 ${inkColor} transition-colors`} aria-label={t.home}>
             <img src="/dif.png" alt="" width={56} height={56} className="w-12 h-12 w-900:w-14 w-900:h-14 object-contain" />
             <img
               src={overImage && !scrolled ? '/ks-logo-vector-white.svg' : '/ks-logo-vector.svg'}
@@ -110,14 +126,15 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
               height={208}
               className="h-12 w-900:h-14 w-auto object-contain"
             />
-          </Link>
+          </HomeLink>
 
           {/* Desktop nav */}
           <nav className="hidden w-900:flex items-center gap-1" aria-label={t.nav}>
             {primary.map((l) => {
-              const active = pathname === l.href;
+              const active = bare(pathname) === bare(l.href);
+              const NavLink = linkFor(l.href);
               return (
-                <Link
+                <NavLink
                   key={l.href}
                   href={l.href}
                   className={`px-3 py-2 text-[14px] tracking-[-0.005em] rounded transition-colors ${
@@ -127,7 +144,7 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
                   }`}
                 >
                   {l.label}
-                </Link>
+                </NavLink>
               );
             })}
             <span className={`mx-3 h-4 w-px ${overImage && !scrolled ? 'bg-paper/40' : 'bg-graphite-300'}`} aria-hidden="true" />
@@ -164,22 +181,20 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
 
       {/* Slide-down panel */}
       <div
-        ref={panelRef}
         className={`fixed inset-0 z-50 transition-opacity duration-300 ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
-        aria-hidden={!open}
+        inert={!open}
       >
         <button
           className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
           onClick={() => setOpen(false)}
           aria-label={t.close}
-          tabIndex={open ? 0 : -1}
         />
         <div
           className={`absolute top-0 right-0 left-0 max-h-[100dvh] overflow-y-auto bg-paper border-b border-graphite-300 shadow-[0_30px_80px_-30px_rgba(15,16,18,0.30)] transition-transform duration-500 ease-out-quint ${open ? 'translate-y-0' : '-translate-y-full'}`}
         >
           <div className="max-w-wide mx-auto edge pt-6 pb-10 w-900:pt-8 w-900:pb-16">
             <div className="flex items-center justify-between h-14">
-              <Link href={home} className="flex items-center gap-3 text-ink">
+              <HomeLink href={home} className="flex items-center gap-3 text-ink">
                 <img src="/dif.png" alt="" width={56} height={56} className="w-12 h-12 object-contain" />
                 <img
                   src="/ks-logo-vector.svg"
@@ -188,8 +203,9 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
                   height={208}
                   className="h-11 w-auto object-contain"
                 />
-              </Link>
+              </HomeLink>
               <button
+                ref={closeRef}
                 onClick={() => setOpen(false)}
                 className="h-10 px-4 inline-flex items-center gap-2 rounded-full border border-graphite-300 text-ink hover:border-accent hover:text-accent transition-colors"
                 aria-label={t.close}
@@ -204,10 +220,11 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
                 <p className="eyebrow mb-6">Navigation</p>
                 <ul className="grid w-450:grid-cols-2 gap-y-4 gap-x-10">
                   {all.map((l, i) => {
-                    const active = pathname === l.href;
+                    const active = bare(pathname) === bare(l.href);
+              const NavLink = linkFor(l.href);
                     return (
                       <li key={l.href}>
-                        <Link
+                        <NavLink
                           href={l.href}
                           target={'external' in l && l.external ? '_blank' : undefined}
                           rel={'external' in l && l.external ? 'noopener noreferrer' : undefined}
@@ -221,7 +238,7 @@ export default function Navbar({ overImage = false, locale = 'sv' }: { overImage
                           <span className="font-display text-[1.65rem] w-900:text-[2rem] leading-[1.05] tracking-[-0.025em]">
                             {l.label}
                           </span>
-                        </Link>
+                        </NavLink>
                       </li>
                     );
                   })}

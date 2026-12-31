@@ -13,12 +13,14 @@ import {
   PlanGroup,
   MembershipPlan,
 } from '@/data/membership';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Medlemskap — Kampsportstadion',
+export const metadata = pageMetadata({
+  path: '/medlemskap',
+  title: 'Medlemskap och priser, Stockholm',
   description:
     'Medlemskap, priser och villkor för Kampsportstadion. Vuxen, ungdom, student, barn och prova på.',
-};
+});
 
 const GROUPS: PlanGroup[] = ['voksen', 'ungdom', 'barn', 'prova'];
 

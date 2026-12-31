@@ -145,7 +145,7 @@ const barnkalas: WorkoutClass = {
   header: "Barnkalas",
   description: "2500 kr för en timme i salen. Instruktör från Kampsportstadion kommer hålla ett 45 minuters pass för barnen. Godis och fika tar man med själva.",
   levels: [],
-  rawHtml: `Maila <a href="mailto:info@kampsportstadion.se för mera information</a>`,
+  rawHtml: `Maila <a href="mailto:info@kampsportstadion.se">info@kampsportstadion.se</a> för mera information`,
 };
 
 const recoveryRoom: WorkoutClass = {

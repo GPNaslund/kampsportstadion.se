@@ -4,12 +4,14 @@ import Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
 import PageHeader from '@/components/ui/page-header';
 import Button from '@/components/ui/button';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Sociala projekt — Kampsportstadion',
+export const metadata = pageMetadata({
+  path: '/sociala-projekt',
+  title: 'Sociala projekt för barn och unga',
   description:
     'Kampsportstadions sociala projekt: mentorprogram, sponsrade medlemskap och gratis lov-läger för barn och ungdomar i Stockholm.',
-};
+});
 
 export default function SocialProjects() {
   return (

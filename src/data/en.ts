@@ -109,7 +109,7 @@ export const SPORTS_EN: SportEn[] = [
       'Mixed Martial Arts (MMA) is a full-contact sport with kicks, punches, throws and ground fighting. We train both standing and on the ground (SW).',
     levels: [
       { label: 'Levels 1 and 2', body: 'For you who have some experience or are completely new to MMA. We go through the basics of punches, kicks, clinch, takedowns and ground work, with a focus on technique and safety.' },
-      { label: 'Competition', body: 'For you who have trained MMA for at least three terms, or the equivalent standing and on the ground, and who compete or are going to compete in full contact. Your coach decides when you move up to this group.' },
+      { label: 'Competition', body: 'For you who have trained MMA for at least three terms, or the equivalent standing and on the ground, who master all the techniques well, and who compete or are going to compete in full contact. Your coach decides when you move up to this group.' },
       { label: 'Mixed levels', body: 'Open to levels 1 and 2 and to competitors. The classes are adapted so that both beginners and more experienced members get the right challenge.' },
     ],
   },

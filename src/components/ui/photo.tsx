@@ -1,4 +1,4 @@
-/** A club photo in the narrow column. The files are at most 500 px wide. */
+/** A club photo in the narrow column. The grid photos are only 500 px wide. */
 export default function Photo({ src, alt }: { src: string; alt: string }) {
   return (
     <img

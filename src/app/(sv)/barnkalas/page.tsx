@@ -22,7 +22,7 @@ export default function Page() {
         title="Så går det till"
         rows={[
           { label: 'Pris', body: '2500 kr' },
-          { label: 'Tid', body: 'En timme i salen, varav ett 45 minuters pass för barnen med en instruktör från Kampsportstadion.' },
+          { label: 'Tid', body: 'En timme i salen. En instruktör från Kampsportstadion håller ett 45 minuters pass för barnen.' },
           { label: 'Ta med', body: 'Godis och fika.' },
           { label: 'Plats', body: 'Kampsportstadion, Lidingövägen 1, inne på Stockholm Stadion.' },
         ]}

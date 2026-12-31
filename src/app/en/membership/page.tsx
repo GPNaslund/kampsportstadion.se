@@ -2,7 +2,7 @@ import Button from '@/components/ui/button';
 import InfoBlock, { priceRows } from '@/components/ui/info-block';
 import TextPage from '@/components/ui/text-page';
 import { PLAN_GROUPS_EN } from '@/data/en';
-import { MEMBERSHIP_PLANS, MEMBERSHIP_URL, PlanGroup } from '@/data/membership';
+import { MEMBERSHIP_FEE, MEMBERSHIP_PLANS, MEMBERSHIP_URL, PlanGroup } from '@/data/membership';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -39,7 +39,9 @@ export default function Page() {
         title="Good to know"
         aside={<Button href="/medlemskap" variant="link">All terms, in Swedish</Button>}
         rows={[
-          { label: 'Membership fee', body: 'SEK 500 per year on top of every membership. It includes sports insurance with Folksam.' },
+          { label: 'Membership fee', body: `SEK ${parseInt(MEMBERSHIP_FEE)} per year on top of every membership. It includes sports insurance with Folksam.` },
+          { label: 'Youth group', body: 'Tuesday and Thursday 17.00–18.00.' },
+          { label: 'Children', body: 'Ages 4–6: one class a week. Ages 7–12: BJJ or Thai boxing, two classes a week. Breaks in June–August and January.' },
           { label: 'Commitment', body: 'Direct debit runs for at least 12 months for adults and 6 months for youth and students up to 18.' },
           { label: 'Leaving', body: 'The notice period is 3 months. Children’s groups are booked one term at a time: tell us before the next term starts.' },
           { label: 'Summer', body: 'We are closed in the summer but offer training in another place. Direct debit continues for adults and youth, because it is the term fee split into parts.' },

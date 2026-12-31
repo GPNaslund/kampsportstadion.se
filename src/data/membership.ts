@@ -13,6 +13,7 @@ export interface MembershipPlan {
   prices: PlanLine[];
   body: string[];     // paragraphs
   highlight?: boolean;
+  needsStudentCard?: boolean;
 }
 
 export const PLAN_GROUP_LABELS: Record<PlanGroup, string> = {
@@ -62,6 +63,7 @@ export const MEMBERSHIP_PLANS: MembershipPlan[] = [
       'Träna så mycket du vill, välj bland alla pass, tillgång till gymmet.',
       'Giltigt CSN-kort krävs. 12 månaders bindningstid.',
     ],
+    needsStudentCard: true,
   },
   {
     group: 'ungdom',
@@ -129,10 +131,12 @@ export const MEMBERSHIP_PLANS: MembershipPlan[] = [
   },
 ];
 
+export const MEMBERSHIP_FEE = '500:-/år';
+
 export const MEMBERSHIP_TERMS: { heading: string; body: string }[] = [
   {
     heading: 'Medlemsavgift',
-    body: 'Medlemsavgift om 500:-/år är obligatorisk oavsett medlemskap, inkluderar idrottsförsäkring hos Folksam. Betalas på plats alt läggs till på första autogirodragningen.',
+    body: `Medlemsavgift om ${MEMBERSHIP_FEE} är obligatorisk oavsett medlemskap, inkluderar idrottsförsäkring hos Folksam. Betalas på plats alt läggs till på första autogirodragningen.`,
   },
   {
     heading: 'Uppsägning',

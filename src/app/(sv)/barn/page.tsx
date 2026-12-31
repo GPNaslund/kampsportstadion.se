@@ -15,6 +15,8 @@ export const metadata = pageMetadata({
 
 const [younger, older] = plans('Kampsport Barngrupp 4–6 år', 'Kampsport Barngrupp 7–9 år & 9–12 år');
 
+const paragraphs = (body: string[]) => body.map((b) => <p key={b} className="mb-3 last:mb-0">{b}</p>);
+
 export default function Page() {
   return (
     <TextPage
@@ -31,7 +33,8 @@ export default function Page() {
         aside={<PriceNote />}
         rows={[
           ...priceRows([younger, older]),
-          { label: 'Bra att veta', body: older.body.map((b) => <p key={b} className="mb-3 last:mb-0">{b}</p>) },
+          { label: 'Bra att veta, 4–6 år', body: paragraphs(younger.body) },
+          { label: 'Bra att veta, 7–12 år', body: paragraphs(older.body) },
         ]}
       />
       <InfoBlock

@@ -19,7 +19,7 @@ export default function Page() {
     <TextPage
       eyebrow="Ungdomsgrupper på Stockholm Stadion"
       title="Kampsport för ungdomar"
-      description="Thaiboxning och brasiliansk jiu-jitsu (BJJ) i egna grupper för ungdomar."
+      description="Thaiboxning och brasiliansk jiu-jitsu (BJJ) för ungdomar."
     >
       <InfoBlock title="Tider" aside={<TermNote />} rows={timeRows(GROUP_SESSIONS.youth)} />
       <InfoBlock

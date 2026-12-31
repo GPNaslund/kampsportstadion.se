@@ -70,10 +70,15 @@ export function timeRows(sessions: Session[], locale: Locale = 'sv'): Row[] {
 export function priceRows(plans: MembershipPlan[], locale: Locale = 'sv'): Row[] {
   return plans.map((p) => ({
     label: locale === 'en' ? planTitleEn(p.title) : p.title,
-    body: p.prices.map((x) => (
-      <p key={x.cadence} className="tabular">
-        {locale === 'en' ? `SEK ${x.amount.replace(':-', '')} ${cadenceEn(x.cadence)}` : `${x.amount} ${x.cadence}`}
-      </p>
-    )),
+    body: (
+      <>
+        {p.prices.map((x) => (
+          <p key={x.cadence} className="tabular">
+            {locale === 'en' ? `SEK ${x.amount.replace(':-', '')} ${cadenceEn(x.cadence)}` : `${x.amount} ${x.cadence}`}
+          </p>
+        ))}
+        {p.needsStudentCard && <p>{locale === 'en' ? 'Valid CSN card required.' : 'Giltigt CSN-kort krävs.'}</p>}
+      </>
+    ),
   }));
 }

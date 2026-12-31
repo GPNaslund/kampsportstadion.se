@@ -28,7 +28,7 @@ export default function Page() {
         rows={[
           // From the club's web shop: membership.ts has no NPF plan.
           { label: 'Ålder', body: '7–12 år' },
-          { label: 'Pris', body: <><p>399:- /månad autogiro</p><p>2 600:- swish eller kort</p></> },
+          { label: 'Pris', body: <><p>399:- /månad autogiro</p><p>2 600:- kortbetalning</p></> },
         ]}
       />
     </TextPage>

@@ -18,7 +18,7 @@ export default function Page() {
       description={thaiBoxning.description}
       levels={thaiBoxning.levels.map((l) => ({ label: l.header, body: l.description }))}
       sessions={GROUP_SESSIONS.thai}
-      photo={<Photo src="/thai-bg-800.webp" alt="Thaiboxare sparkar mot mittsar på Kampsportstadion" />}
+      photo={<Photo src="/thai-bg-800.webp" alt="Thaiboxare tränar knä mot mittsar på Kampsportstadion" />}
     />
   );
 }
